@@ -1,0 +1,37 @@
+model:
+  type: transformer
+  domain: nlp
+  params:
+    vocab_size: 32000
+    embed_dim: 256
+    num_heads: 8
+    num_layers: 6
+    ff_dim: 1024
+    dropout: 0.1
+
+data:
+  source: local
+  train_path: data/train.tfrecord
+  val_path: data/val.tfrecord
+  batch_size: 32
+  max_seq_len: 512
+
+training:
+  optimizer: adam
+  learning_rate: 0.0003
+  warmup_steps: 4000
+  epochs: 50
+  mixed_precision: true
+  checkpoint_dir: checkpoints/
+  log_dir: logs/
+
+evaluation:
+  metrics:
+    - accuracy
+    - f1
+    - perplexity
+  eval_every_n_steps: 500
+
+serving:
+  format: saved_model
+  export_dir: exports/
